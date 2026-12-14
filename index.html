@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050817">
+<title>NEXORA | Future Robotics</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --blue: #00c8ff;
+    --purple: #7954ff;
+    --bg: #050817;
+    --white: #f4f8ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        linear-gradient(rgba(3,7,22,.88), rgba(3,7,22,.94)),
+        url("nexora.png") center/cover no-repeat;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* NAVBAR */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5,8,23,.72);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(0,200,255,.2);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px var(--blue);
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: #c7d5ef;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+    text-shadow: 0 0 12px var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--blue);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    padding: 150px 8% 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: appear 1.2s ease;
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--blue);
+    border-radius: 30px;
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 3px;
+    box-shadow: 0 0 18px #00c8ff30;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(45px, 8vw, 90px);
+    line-height: 1.15;
+    letter-spacing: 4px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+    text-shadow: 0 0 30px #00c8ff90;
+}
+
+.hero p {
+    color: #aab9d5;
+    line-height: 1.9;
+    margin: 25px 0 35px;
+    max-width: 550px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    padding: 15px 25px;
+    border-radius: 7px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.primary {
+    background: var(--blue);
+    color: #00101b;
+    box-shadow: 0 0 25px #00c8ff55;
+    border: 1px solid var(--blue);
+}
+
+.primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 40px var(--blue);
+}
+
+.secondary {
+    border: 1px solid var(--blue);
+    color: white;
+    background: #00c8ff08;
+}
+
+.secondary:hover {
+    background: #00c8ff20;
+    box-shadow: 0 0 20px #00c8ff55;
+}
+
+/* ROBOT IMAGE */
+
+.robot {
+    width: min(430px, 90%);
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px #008cff70);
+}
+
+.robot img {
+    width: 100%;
+    object-fit: contain;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 110px 8%;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    font-size: clamp(25px, 4vw, 42px);
+    margin-bottom: 20px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a6c7;
+    margin-bottom: 55px;
+    line-height: 1.8;
+}
+
+/* GLASS CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 30px;
+    background: rgba(14,26,52,.65);
+    border: 1px solid #00c8ff35;
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--blue);
+    box-shadow: 0 0 30px #00c8ff30;
+}
+
+.card .icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    margin-bottom: 15px;
+    color: var(--blue);
+}
+
+.card p {
+    color: #a9b8d1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ROBOT STORY */
+
+.story {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px;
+    background: rgba(10,22,48,.75);
+    border: 1px solid #00c8ff45;
+    border-radius: 18px;
+    box-shadow: 0 0 35px #007bff18;
+}
+
+.story h3 {
+    color: var(--blue);
+    font-family: 'Orbitron', sans-serif;
+    margin: 30px 0 12px;
+}
+
+.story h3:first-child {
+    margin-top: 0;
+}
+
+.story p {
+    color: #b8c6df;
+    line-height: 2;
+}
+
+/* TIMELINE */
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    border-left: 2px solid var(--blue);
+    padding-left: 30px;
+}
+
+.timeline-item {
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -38px;
+    top: 5px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 15px var(--blue);
+}
+
+.timeline-item h3 {
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    color: #a9b8d1;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 8%;
+    text-align: center;
+    border-top: 1px solid #00c8ff30;
+    background: #030612;
+}
+
+footer h2 {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+footer h2 span {
+    color: var(--blue);
+}
+
+footer p {
+    color: #8494b0;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: 1s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+    header { padding: 18px 5%; }
+
+    .menu-btn { display: block; }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #071126;
+        flex-direction: column;
+        border-bottom: 1px solid var(--blue);
+    }
+
+    nav.show { display: flex; }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 140px 6% 60px;
+    }
+
+    .hero-content { display: flex; flex-direction: column; align-items: center; }
+
+    .robot { width: min(350px, 90%); }
+
+    section { padding: 80px 6%; }
+
+    .story { padding: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<canvas id="stars"></canvas>
+
+<header>
+    <a href="#home" class="logo">NEX<span>ORA</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">☰</button>
+
+    <nav id="nav">
+        <a href="#home">Bosh sahifa</a>
+        <a href="#about">Biz haqimizda</a>
+        <a href="#robot">PROMETHEUS</a>
+        <a href="#technology">Texnologiyalar</a>
+        <a href="#contact">Aloqa</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<main>
+<div class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="tag">THE FUTURE STARTS HERE</div>
+
+        <h1>
+            WELCOME TO<br>
+            <span>NEXORA</span>
+        </h1>
+
+        <p>
+            Biz kelajak texnologiyalarini bugundan yaratamiz.
+            Innovatsiya, robototexnika va sun'iy intellekt
+            sari yangi qadam.
+        </p>
+
+        <div class="buttons">
+            <a href="#robot" class="btn primary">
+                Robot qanday ishlaydi? →
+            </a>
+
+            <a href="#technology" class="btn secondary">
+                Texnologiyalar
+            </a>
+        </div>
+    </div>
+
+    <div class="robot">
+        <img src="robot.png" alt="PROMETHEUS robot">
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+
+    <h2 class="section-title">
+        ABOUT <span>NEXORA</span>
+    </h2>
+
+    <p class="subtitle">
+        Kelajakni kutmaymiz. Uni o'zimiz yaratamiz.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>INNOVATION</h3>
+            <p>Yangi g'oyalar va zamonaviy texnologiyalar orqali
+            noodatiy loyihalar yaratish.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤖</div>
+            <h3>ROBOTICS</h3>
+            <p>Robotlarni loyihalash, dasturlash va
+            ularni aqlli tizimlarga aylantirish.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>FUTURE</h3>
+            <p>Bugungi bilimlar bilan ertangi
+            texnologiyalar sari harakat qilish.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ROBOT -->
+
+<section id="robot" class="reveal">
+
+    <h2 class="section-title">
+        PROJECT <span>PROMETHEUS</span>
+    </h2>
+
+    <p class="subtitle">
+        NEXORA tomonidan ishlab chiqilayotgan aqlli robot.
+    </p>
+
+    <div class="story">
+
+        <h3>📖 LOYIHA TARIXI</h3>
+        <p>
+            PROMETHEUS loyihasi robototexnikaga bo'lgan
+            qiziqish va mavjud elektron komponentlardan
+            foydalanish g'oyasi asosida boshlangan.
+            Loyiha oddiy robotdan ko'ra ko'proq imkoniyatlarga
+            ega bo'lgan aqlli qurilma yaratish maqsadida ishlab
+            chiqilmoqda.
+        </p>
+
+        <h3>🎯 LOYIHANING MAQSADI</h3>
+        <p>
+            PROMETHEUS atrof-muhitni sensorlar orqali
+            kuzatishi, ma'lumotlarni tahlil qilishi,
+            to'siqlarni aniqlashi va mustaqil qaror
+            qabul qilishi kerak.
+            Shuningdek, yorug'lik, gaz va harakatni
+            kuzatish hamda kerakli holatlarda ogohlantirish
+            berish rejalashtirilgan.
+        </p>
+
+        <h3>👨‍💻 KIM TOMONIDAN YARATILMOQDA?</h3>
+        <p>
+            PROMETHEUS — NEXORA loyihasi muallifi
+            Boss tomonidan ishlab chiqilayotgan
+            robototexnika loyihasi.
+            Uning elektron tizimi Arduino UNO asosida
+            loyihalashtirilmoqda.
+        </p>
+
+        <h3>⚙️ ROBOT QANDAY ISHLAYDI?</h3>
+        <p>
+            Robot sensorlar yordamida atrof-muhitdan
+            ma'lumot oladi. Arduino UNO ushbu ma'lumotlarni
+            qayta ishlaydi va oldindan yozilgan dastur
+            asosida qaror chiqaradi.
+            Motorlar robotning harakatlanishini,
+            displey esa ma'lumotlarni ko'rsatishni ta'minlaydi.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section class="reveal">
+
+    <h2 class="section-title">
+        PROJECT <span>JOURNEY</span>
+    </h2>
+
+    <p class="subtitle">PROMETHEUS yaratilish bosqichlari</p>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>01 — IDEA</h3>
+            <p>Aqlli robot yaratish g'oyasi va loyiha
+            konsepsiyasini ishlab chiqish.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>02 — DESIGN</h3>
+            <p>Robotning korpusi, elektron qismlari
+            va texnologiyalarini rejalashtirish.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>03 — DEVELOPMENT</h3>
+            <p>Arduino UNO, sensorlar va motorlar
+            bilan robotni yig'ish va dasturlash.</p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>04 — TESTING</h3>
+            <p>Robotning imkoniyatlarini sinash,
+            xatolarni tuzatish va takomillashtirish.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section id="technology" class="reveal">
+
+    <h2 class="section-title">
+        CORE <span>TECHNOLOGIES</span>
+    </h2>
+
+    <p class="subtitle">
+        PROMETHEUS loyihasining asosiy elektron qismlari.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>ARDUINO UNO</h3>
+            <p>Robotning asosiy boshqaruv markazi.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📡</div>
+            <h3>HC-SR04</h3>
+            <p>Masofani aniqlash va to'siqlarni sezish.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>L298N</h3>
+            <p>DC motorlarni boshqarish moduli.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔆</div>
+            <h3>LDR SENSOR</h3>
+            <p>Atrofdagi yorug'lik darajasini aniqlash.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔥</div>
+            <h3>MQ-2</h3>
+            <p>Ayrim gaz va tutunlarni aniqlash.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">👁️</div>
+            <h3>PIR SENSOR</h3>
+            <p>Harakatni aniqlash.</p>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+    <h2>NEX<span>ORA</span></h2>
+    <p>BUILD • INNOVATE • AUTOMATE</p>
+    <p>PROJECT: PROMETHEUS</p>
+    <p>© 2026 NEXORA. All rights reserved.</p>
+</footer>
+
+<script>
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("nav");
+
+menuBtn.addEventListener("click", () => {
+    nav.classList.toggle("show");
+});
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("show");
+    });
+});
+
+// SCROLL ANIMATION
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+
+// ANIMATED STARS
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    stars = Array.from({length: 130}, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 1.8,
+        speed: Math.random() * 0.4 + 0.1
+    }));
+}
+
+function animateStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fillStyle = "#69dfff";
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "#00c8ff";
+        ctx.fill();
+
+        star.y -= star.speed;
+
+        if (star.y < 0) {
+            star.y = canvas.height;
+            star.x = Math.random() * canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animateStars);
+}
+
+window.addEventListener("resize", resize);
+
+resize();
+animateStars();
+
+</script>
+
+</body>
+</html>
